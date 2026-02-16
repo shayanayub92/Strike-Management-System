@@ -1,0 +1,19 @@
+# Strike Management System - Backend Dependencies
+# Install with: pip install -r requirements.txt
+#
+# If you get "Cargo/Rust" errors (common on Python 3.14):
+#   pip install --only-binary :all: -r requirements.txt
+# If that fails, use Python 3.11 or 3.12 instead (see README or INSTALL guide).
+
+# Web framework and server
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.30.0
+
+# Database
+sqlalchemy>=2.0.25
+
+# Validation and settings (Pydantic v2 – uses pre-built wheels when possible)
+pydantic>=2.9.0
+
+# Form/multipart support for FastAPI
+python-multipart>=0.0.9

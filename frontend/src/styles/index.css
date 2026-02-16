@@ -1,0 +1,38 @@
+/**
+ * GLOBAL STYLES
+ * ==============
+ * Tailwind directives inject Tailwind's base, components, and utilities.
+ * We add a few custom base styles for smooth scrolling and default font.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply antialiased bg-stone-100 text-stone-900 dark:bg-stone-900 dark:text-stone-100 transition-colors duration-300;
+  }
+}
+
+/* Custom utility: set CSS variable for animated bar width (used in VoteBar) */
+.bar-fill-yes {
+  --fill-width: var(--yes-pct, 0%);
+}
+.bar-fill-no {
+  --fill-width: var(--no-pct, 0%);
+}
+
+/* Confetti animation: pieces fall down and fade out */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
